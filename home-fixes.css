@@ -1,0 +1,30 @@
+/* home-fixes.css — يُحمَّل بعد styles.css ويصحّح ظهور العلم والصورة العلوية ويضيف الخرائط */
+
+/* العلم أعلى يمين الصفحة */
+.hero{position:relative}
+.homepage-flag{
+  position:absolute !important;top:14px !important;right:14px !important;left:auto !important;
+  width:60px !important;height:auto !important;max-height:46px;object-fit:cover;
+  border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.35);
+  z-index:30 !important;display:block !important;opacity:1 !important;visibility:visible !important;
+}
+
+/* الصورة العلوية (السرايا ومزدة) */
+.hero-banner{position:relative;z-index:2;display:block !important;margin-top:14px}
+.hero-banner img{
+  display:block !important;width:100%;height:auto;max-height:440px;object-fit:cover;
+  border-radius:14px;opacity:1 !important;visibility:visible !important;
+}
+
+/* الخريطة التفاعلية */
+.libya-map{height:540px;width:100%;margin-top:20px;border-radius:14px;overflow:hidden;border:1px solid rgba(52,69,31,.35);background:#e8e4d8;direction:ltr;position:relative;z-index:1}
+.map-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.map-chips button{font:inherit;font-size:.9rem;padding:7px 14px;border-radius:999px;border:1px solid #34451f;background:transparent;color:inherit;cursor:pointer}
+.map-chips button:hover,.map-chips button:focus-visible{background:#34451f;color:#fff}
+.city-map-wrap{margin:22px 0}
+.city-map{height:300px;width:100%;border-radius:12px;overflow:hidden;border:1px solid rgba(52,69,31,.3);direction:ltr;position:relative;z-index:1}
+.city-map-note{display:block;margin-top:6px;font-size:.8rem;opacity:.75}
+.map-pop{text-align:center;font-family:inherit;min-width:130px}
+html[dir="rtl"] .map-pop{direction:rtl}
+.map-pop-btn{margin-top:8px;font:inherit;font-size:.85rem;padding:6px 12px;border:0;border-radius:8px;background:#34451f;color:#fff;cursor:pointer}
+@media (max-width:640px){.libya-map{height:420px}.homepage-flag{width:48px !important;top:10px !important;right:10px !important}}
