@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#34451f"><meta name="description" content="حول موسوعة المدن الليبية - إعداد المهندس محمد عبدالمجيد حمودة"><title>حول الموسوعة | موسوعة المدن الليبية</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="about.css"></head>
+<body>
+<header class="about-top">
+  <a class="back" id="backLink" href="index.html">→ الرئيسية</a>
+  <div class="tools"><button id="langBtn" type="button">English</button><button id="themeBtn" type="button">الوضع الداكن</button></div>
+</header>
+<main class="about-page">
+  <small id="eyebrow">حول الموسوعة</small>
+  <h1 id="title">ذاكرة المدن... ذاكرة ليبيا</h1>
+  <div class="divider" aria-hidden="true"></div>
+  <p id="p1">تهدف الموسوعة إلى نقل تاريخ ليبيا ومدنها وتراثها إلى العالم، ليطلع عليها الناس من مختلف البلدان. إعداد وتصميم المهندس محمد عبدالمجيد محمد حمودة، آملاً أن تنال الموسوعة إعجاب زوارها وأن تكون نافذة للتعريف بتاريخ الوطن وهويته.</p>
+  <p id="p2">مشروع معرفي لجمع تاريخ المدن الليبية وجغرافيتها وآثارها وتراثها، مع التمييز بين المعلومات العامة والروايات المحلية، وعدم نسبة قول أو حدث أو نسب إلى جهة دون مصدر.</p>
+  <p class="prepared" id="prepared">إعداد المهندس محمد عبدالمجيد حمودة</p>
+  <div class="contact">
+    <a href="https://wa.me/218923997237" target="_blank" rel="noopener" id="wa">واتساب</a>
+    <a href="https://www.facebook.com/share/1A4JHAgRW4/?mibextid=wwXIfr" target="_blank" rel="noopener" id="fb">فيسبوك</a>
+  </div>
+</main>
+<footer class="about-foot" id="rights">© جميع الحقوق محفوظة</footer>
+<script>
+(function(){
+  const T={
+    ar:{back:'→ الرئيسية',lang:'English',theme:'الوضع الداكن',eyebrow:'حول الموسوعة',title:'ذاكرة المدن... ذاكرة ليبيا',
+      p1:'تهدف الموسوعة إلى نقل تاريخ ليبيا ومدنها وتراثها إلى العالم، ليطلع عليها الناس من مختلف البلدان. إعداد وتصميم المهندس محمد عبدالمجيد محمد حمودة، آملاً أن تنال الموسوعة إعجاب زوارها وأن تكون نافذة للتعريف بتاريخ الوطن وهويته.',
+      p2:'مشروع معرفي لجمع تاريخ المدن الليبية وجغرافيتها وآثارها وتراثها، مع التمييز بين المعلومات العامة والروايات المحلية، وعدم نسبة قول أو حدث أو نسب إلى جهة دون مصدر.',
+      prepared:'إعداد المهندس محمد عبدالمجيد حمودة',wa:'واتساب',fb:'فيسبوك',rights:'© جميع الحقوق محفوظة',doc:'حول الموسوعة | موسوعة المدن الليبية'},
+    en:{back:'← Home',lang:'العربية',theme:'Dark mode',eyebrow:'About the encyclopedia',title:'The memory of cities… the memory of Libya',
+      p1:'This encyclopedia aims to share the history, cities and heritage of Libya with readers around the world. Prepared and designed by Engineer Mohammed Abdulmajid Mohammed Hamouda, in the hope that it will be a window onto the nation’s history and identity.',
+      p2:'A knowledge project documenting the history, geography, archaeology and heritage of Libyan cities. It distinguishes general information from local accounts and does not attribute statements, events or genealogies without sources.',
+      prepared:'Prepared by Engineer Mohammed Abdulmajid Hamouda',wa:'WhatsApp',fb:'Facebook',rights:'© All rights reserved',doc:'About | Encyclopedia of Libyan Cities'}
+  };
+  const $=id=>document.getElementById(id);
+  function set(l){
+    const t=T[l];
+    document.documentElement.lang=l; document.documentElement.dir=l==='ar'?'rtl':'ltr';
+    $('backLink').textContent=t.back; $('langBtn').textContent=t.lang;
+    $('themeBtn').textContent=document.body.classList.contains('dark')?(l==='ar'?'الوضع العادي':'Light mode'):t.theme;
+    ['eyebrow','title','p1','p2','prepared','wa','fb','rights'].forEach(k=>$(k).textContent=t[k]);
+    document.title=t.doc;
+    try{localStorage.setItem('enc-lang',l)}catch(e){}
+  }
+  let lang='ar'; try{lang=localStorage.getItem('enc-lang')||'ar'}catch(e){}
+  try{if(localStorage.getItem('enc-dark')==='1')document.body.classList.add('dark')}catch(e){}
+  $('langBtn').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';set(lang)});
+  $('themeBtn').addEventListener('click',()=>{
+    document.body.classList.toggle('dark');
+    try{localStorage.setItem('enc-dark',document.body.classList.contains('dark')?'1':'0')}catch(e){}
+    set(lang);
+  });
+  set(lang);
+})();
+</script>
+</body></html>
