@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الموسوعة الليبية الشاملة | Comprehensive Libyan Encyclopedia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="light-mode">
+  <!-- Welcome Splash Screen on first open -->
+  <div class="welcome-splash" id="welcomeSplash" role="dialog" aria-label="شاشة الترحيب">
+    <div class="welcome-content">
+      <h1 class="welcome-title">الموسوعة الشاملة للمدن الليبية وتاريخها</h1>
+      <button type="button" class="welcome-enter-btn" id="enterEncyclopediaBtn">دخول الموسوعة</button>
+    </div>
+  </div>
+
+  <!-- Top utility bar with options dropdown inside viewport -->
+  <header class="top-utility-bar" id="top">
+    <nav class="top-controls" aria-label="قائمة الخيارات">
+      <div class="options-dropdown" id="optionsDropdown">
+        <button type="button" class="ctrl-btn primary-btn" id="optionsMenuBtn" aria-expanded="false">
+          الخيارات ▾
+        </button>
+        <div class="options-dropdown-panel" id="optionsDropdownPanel" role="menu">
+          <button type="button" class="menu-action-item" id="langToggleBtn">عربي - ENGLISH</button>
+          <button type="button" class="menu-action-item" id="themeToggleBtn">الوضع الداكن - الوضع الافتراضي</button>
+          <button type="button" class="menu-action-item" id="aboutEncyclopediaBtn">حول الموسوعة</button>
+          <div class="submenu-container" id="citiesSubmenuContainer">
+            <button type="button" class="menu-action-item" id="citiesIndexBtn" aria-expanded="false">
+              فهرس المدن ▸
+            </button>
+            <div class="cities-dropdown-menu" id="citiesDropdownMenu" role="menu"></div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-inner">
+      <div class="verse-box" id="verseBox">
+        <p class="quran-verse" id="quranVerse">
+          ﴿ يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُم مِّن ذَكَرٍ وَأُنثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا ۚ إِنَّ أَكْرَمَكُمْ عِندَ اللَّهِ أَتْقَاكُمْ ﴾
+        </p>
+      </div>
+
+      <h2 class="main-title" id="mainTitle">الموسوعة الليبية الشاملة</h2>
+      <p class="hero-subtitle" id="heroSubtitle">
+        توثيق للتاريخ الإسلامي، ومسيرة الجهاد والمجاهدين، والقصص المحلية، والأكلات الشعبية، والمواقع الجغرافية للمدن الليبية باللغتين العربية والإنجليزية.
+      </p>
+    </div>
+  </section>
+
+  <!-- Cities Section -->
+  <section class="section-block" id="cities-section">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-title" id="citiesSectionTitle">المدن</h2>
+          <p class="section-subtitle" id="citiesSectionSubtitle">
+            اضغط على بطاقة أي مدينة لفتح نافذة منبثقة تعرض تاريخها الإسلامي، الصحابة، الجهاد والمجاهدين، قصة من تاريخها، الأكلات الشعبية، وموقعها الجغرافي عبر Google Earth ودرجة الحرارة مع الترجمة الإنجليزية.
+          </p>
+        </div>
+      </div>
+
+      <!-- Search & Region Filter -->
+      <div class="filter-toolbar">
+        <input
+          type="search"
+          id="citySearchInput"
+          class="search-input"
+          placeholder="ابحث باسم المدينة، أو أكلة شعبية، أو اسم مجاهد..."
+          aria-label="بحث في المدن والأكلات والمجاهدين"
+        />
+        <div class="region-pills" role="group" aria-label="تصفية حسب الإقليم">
+          <button type="button" class="pill-btn active" data-region="all" id="filterAllBtn">الكل</button>
+          <button type="button" class="pill-btn" data-region="west" id="filterWestBtn">المنطقة الغربية</button>
+          <button type="button" class="pill-btn" data-region="east" id="filterEastBtn">المنطقة الشرقية</button>
+          <button type="button" class="pill-btn" data-region="south" id="filterSouthBtn">المنطقة الجنوبية</button>
+        </div>
+      </div>
+
+      <div class="cities-grid" id="citiesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Traditional Foods by City Section -->
+  <section class="section-block alt-surface" id="foods-section">
+    <div class="container">
+      <h2 class="section-title" id="foodsSectionTitle">الأكلات الشعبية للمدن الليبية</h2>
+      <p class="section-subtitle" id="foodsSectionSubtitle">
+        اضغط على بطاقة أي مدينة لاستعراض أشهر الأكلات الشعبية المرتبطة بها باللغتين العربية والإنجليزية.
+      </p>
+      <div class="food-cities-grid" id="foodCitiesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Libyan Heritage & Terms Glossary -->
+  <section class="section-block" id="glossary-section">
+    <div class="container">
+      <h2 class="section-title" id="glossarySectionTitle">قاموس المصطلحات والتراث الليبي</h2>
+      <p class="section-subtitle" id="glossarySectionSubtitle">
+        تعريف بالمأكولات التراثية والمصطلحات الثقافية والاجتماعية الليبية مع ترجمتها إلى الإنجليزية.
+      </p>
+      <div class="glossary-grid" id="glossaryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Interactive About Card near bottom of page -->
+  <section class="section-block alt-surface" id="about-section">
+    <div class="container">
+      <button type="button" class="about-interactive-card" id="aboutCardBtn" aria-haspopup="dialog">
+        <div class="about-card-badge" id="aboutCardBadge">بطاقة تعريفية</div>
+        <h2 class="about-card-title" id="aboutCardTitle">حول الموسوعة</h2>
+        <p class="about-card-desc" id="aboutCardDesc">
+          اضغط هنا لفتح تفاصيل الموسوعة والإشراف والتوثيق باللغتين العربية والإنجليزية.
+        </p>
+      </button>
+    </div>
+  </section>
+
+  <!-- Contact & Social Section near bottom of page -->
+  <section class="section-block" id="contact-section">
+    <div class="container contact-box">
+      <h2 class="section-title" id="contactSectionTitle">تواصل معنا</h2>
+      <div class="social-links-row" aria-label="روابط التواصل الاجتماعي">
+        <a
+          href="https://wa.me/218923997237"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-icon-btn whatsapp-btn"
+          id="whatsappLinkBtn"
+          aria-label="واتساب"
+          title="واتساب"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zm-8.44 18.33h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.29c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 6.99c0 5.45-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+        </a>
+        <a
+          href="https://www.facebook.com/share/1A4JHAgRW4/?mibextid=wwXIfr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-icon-btn facebook-btn"
+          id="facebookLinkBtn"
+          aria-label="فيسبوك"
+          title="فيسبوك"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
+            <path d="M22.675 0h-21.35C.59 0 0 .592 0 1.326v21.348C0 23.408.59 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.326C24 .592 23.405 0 22.675 0z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footerNote">الموسوعة الليبية الشاملة — توثيق التراث والتاريخ والجغرافيا والمطبخ الشعبي</p>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Button -->
+  <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="العودة للأعلى">↑</button>
+
+  <!-- Modal for Full City Details when a City Card is clicked -->
+  <div class="modal-backdrop" id="cityModalBackdrop" aria-hidden="true">
+    <div class="modal-card city-detail-modal" role="dialog" aria-modal="true" aria-labelledby="cityModalTitle">
+      <button type="button" class="modal-close-btn" id="closeCityModalBtn" aria-label="إغلاق">✕</button>
+      <div id="cityModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal for City Traditional Foods -->
+  <div class="modal-backdrop" id="foodModalBackdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="foodModalTitle">
+      <button type="button" class="modal-close-btn" id="closeFoodModalBtn" aria-label="إغلاق">✕</button>
+      <h3 class="modal-title" id="foodModalTitle"></h3>
+      <p class="modal-subtitle" id="foodModalSubtitle"></p>
+      <div class="modal-body-list" id="foodModalList"></div>
+    </div>
+  </div>
+
+  <!-- Modal for About Encyclopedia -->
+  <div class="modal-backdrop" id="aboutModalBackdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+      <button type="button" class="modal-close-btn" id="closeAboutModalBtn" aria-label="إغلاق">✕</button>
+      <h3 class="modal-title" id="aboutModalTitle">حول الموسوعة</h3>
+      <div class="about-content" id="aboutModalContent">
+        <p class="about-credit-highlight">
+          إشراف وتوثيق: المهندس محمد عبدالمجيد محمد حمودة
+        </p>
+        <p>
+          تهدف الموسوعة الليبية الشاملة إلى توثيق المدن الليبية وتاريخها الإسلامي، ومسيرة الجهاد والمجاهدين، والقصص المحلية، والأكلات الشعبية، والمواقع الجغرافية، مع توفير ترجمة إنجليزية لتيسير اطلاع القراء من مختلف أنحاء العالم.
+        </p>
+        <p class="about-en">
+          The Comprehensive Libyan Encyclopedia documents Libyan cities, their Islamic history, jihad and mujahideen legacy, local stories, traditional cuisine, and geographic coordinates with English translations for global readers.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
