@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الموسوعة الشاملة للمدن الليبية وتاريخها</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="light-mode">
+  <!-- شاشة الترحيب بتدرج من الأحمر الداكن للأبيض ثم الأزرق -->
+  <div id="welcome-screen" class="welcome-screen" role="dialog" aria-label="شاشة الترحيب">
+    <div class="welcome-card">
+      <div class="welcome-badge">LIBYA-800-MH2026</div>
+      <h1>الموسوعة الشاملة للمدن الليبية وتاريخها</h1>
+      <p>رحلة توثيقية عبر المدن الليبية، تاريخها، جغرافيتها، وأكلاتها الشعبية الأصيلة.</p>
+      <button id="enter-encyclopedia-btn" class="btn-primary" type="button">دخول الموسوعة</button>
+    </div>
+  </div>
+
+  <!-- إطار الأعمدة الأثرية الكلاسيكية المحيط بالصفحة الرئيسية -->
+  <div class="columns-frame top-columns" aria-hidden="true"></div>
+  <div class="columns-frame bottom-columns" aria-hidden="true"></div>
+  <div class="columns-frame left-columns" aria-hidden="true"></div>
+  <div class="columns-frame right-columns" aria-hidden="true"></div>
+
+  <div class="page-wrapper">
+    <header class="site-header">
+      <div class="header-top-bar">
+        <span class="brand-tag">الموسوعة الليبية الشاملة</span>
+        <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" aria-label="تبديل الوضع الداكن">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label">الوضع الداكن</span>
+        </button>
+      </div>
+
+      <!-- الآية الكريمة -->
+      <div class="quran-verse-box">
+        <p class="quran-verse" dir="rtl">
+          ﴿ يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُم مِّن ذَكَرٍ وَأُنثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا ۚ إِنَّ أَكْرَمَكُمْ عِندَ اللَّهِ أَتْقَاكُمْ ﴾
+        </p>
+      </div>
+
+      <!-- عنوان الموسوعة الليبية الشاملة -->
+      <div class="encyclopedia-title-block">
+        <h1 class="main-title">الموسوعة الشاملة للمدن الليبية وتاريخها</h1>
+        <p class="sub-title">إشراف وتوثيق: المهندس محمد عبدالمجيد محمد حمودة</p>
+      </div>
+
+      <!-- الصورة المرفقة أسفل الآية الكريمة وعنوان الموسوعة الليبية الشاملة -->
+      <div id="featured-banner-box" class="featured-banner-box">
+        <img
+          id="featured-banner-img"
+          src="assets/featured-banner.jpg"
+          alt="صورة الموسوعة الليبية الشاملة"
+          class="featured-banner-img"
+        />
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- قسم المدن التفاعلية (22 مدينة) -->
+      <section id="cities-section" class="content-section" aria-labelledby="cities-heading">
+        <div class="section-header">
+          <h2 id="cities-heading">المدن الليبية</h2>
+          <p>اضغط على بطاقة أي مدينة لعرض معلوماتها التاريخية والجغرافية والترجمة الإنجليزية.</p>
+        </div>
+        <div id="cities-grid" class="cards-grid"></div>
+      </section>
+
+      <hr class="section-divider" />
+
+      <!-- قسم الأكلات الشعبية التفاعلية -->
+      <section id="cuisine-section" class="content-section" aria-labelledby="cuisine-heading">
+        <div class="section-header">
+          <h2 id="cuisine-heading">الأكلات الشعبية الليبية</h2>
+          <p>تعرّف على أبرز الأطباق التقليدية في المطبخ الليبي داخل بطاقات تفاعلية.</p>
+        </div>
+        <div id="cuisine-grid" class="cards-grid"></div>
+      </section>
+    </main>
+
+    <!-- تذييل الصفحة مع قسم تواصل معنا -->
+    <footer id="contact-section" class="site-footer">
+      <h2 class="contact-heading">تواصل معنا</h2>
+      <div class="social-links" role="group" aria-label="روابط التواصل">
+        <a
+          href="https://wa.me/00218923997237"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-btn whatsapp-btn"
+          aria-label="واتساب"
+          title="واتساب: 00218923997237"
+        >
+          <span class="social-icon" aria-hidden="true">💬</span>
+          <span>واتساب</span>
+        </a>
+        <a
+          href="https://www.facebook.com/share/1A4JHAgRW4/?mibextid=wwXIfr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-btn facebook-btn"
+          aria-label="فيسبوك"
+          title="فيسبوك"
+        >
+          <span class="social-icon" aria-hidden="true">f</span>
+          <span>فيسبوك</span>
+        </a>
+      </div>
+      <p class="footer-note">الموسوعة الشاملة للمدن الليبية وتاريخها — إشراف وتوثيق: المهندس محمد عبدالمجيد محمد حمودة</p>
+    </footer>
+  </div>
+
+  <!-- نافذة منبثقة (Modal) لعرض تفاصيل المدينة أو الأكلة الشعبية -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card">
+      <button id="close-modal-btn" class="modal-close-btn" type="button" aria-label="إغلاق">&times;</button>
+      <div id="modal-image-wrap" class="modal-image-wrap">
+        <img id="modal-image" src="" alt="" class="modal-image" />
+      </div>
+      <div class="modal-body">
+        <span id="modal-badge" class="modal-badge"></span>
+        <h3 id="modal-title" class="modal-title"></h3>
+        <p id="modal-subtitle" class="modal-subtitle"></p>
+        <div id="modal-description" class="modal-description"></div>
+        <div id="modal-extra" class="modal-extra"></div>
+        <div id="modal-english" class="modal-english" dir="ltr"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
