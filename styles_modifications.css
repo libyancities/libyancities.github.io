@@ -1,0 +1,68 @@
+/* قائمة الخيارات داخل حدود الشاشة */
+.options-dropdown-panel {
+  display: none;
+  position: fixed;
+  top: 52px;
+  left: 16px;
+  width: min(260px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: var(--shadow-hover);
+  padding: 8px;
+  z-index: 1100;
+}
+
+.options-dropdown:hover .options-dropdown-panel,
+.options-dropdown-panel:hover,
+.options-dropdown-panel.open {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* البطاقة التفاعلية لحول الموسوعة أسفل الصفحة */
+.about-interactive-card {
+  width: 100%;
+  text-align: start;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-right: 5px solid var(--accent-gold);
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.about-interactive-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent-primary);
+}
+
+.about-card-badge {
+  display: inline-block;
+  background: var(--bg-alt);
+  color: var(--accent-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.about-card-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+  margin-bottom: 6px;
+}
+
+.about-card-desc {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
