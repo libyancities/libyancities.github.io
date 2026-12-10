@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الموسوعة الشاملة للمدن الليبية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="light-mode">
+  <!-- الصفحة الترحيبية باللون الأحمر الداكن تدريجياً بالأبيض ثم الأزرق الداكن والتدريج للأسود في الحواف -->
+  <div id="welcome-screen" class="welcome-screen" role="dialog" aria-label="شاشة الترحيب">
+    <div class="welcome-card">
+      <div class="welcome-badge">LIBYA-800-MH2026</div>
+      <h1>الموسوعة الشاملة للمدن الليبية</h1>
+      <p>رحلة توثيقية عبر 22 مدينة ليبية، تاريخها، جهادها، صحابتها ومجاهديها، موروثها الشعبي، وأكلاتها الشعبية الأصيلة.</p>
+      <button id="enter-encyclopedia-btn" class="btn-primary" type="button">دخول الموسوعة</button>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+    <header class="site-header">
+      <!-- قائمة الخيارات (بدون عبارة الموسوعة الليبية الشاملة أعلى الصفحة الرئيسية) -->
+      <nav class="options-bar" aria-label="قائمة الخيارات">
+        <div class="lang-switch-group" role="group" aria-label="تبديل اللغة">
+          <button id="lang-ar-btn" class="opt-btn active" type="button">عربي</button>
+          <button id="lang-en-btn" class="opt-btn" type="button">English</button>
+        </div>
+
+        <button id="theme-toggle-btn" class="opt-btn" type="button">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label">الوضع الليلي / الوضع العادي</span>
+        </button>
+
+        <div class="index-menu-wrap">
+          <button id="city-index-btn" class="opt-btn" type="button" aria-expanded="false">
+            <span id="city-index-label">فهرس المدن</span> ▾
+          </button>
+          <div id="city-index-dropdown" class="city-index-dropdown" role="menu"></div>
+        </div>
+      </nav>
+
+      <!-- الصورة المرفقة وعليها الآية الكريمة وتحتها الموسوعة الشاملة للمدن الليبية بخط جميل -->
+      <div id="featured-banner-box" class="featured-banner-box">
+        <img
+          id="featured-banner-img"
+          src="assets/featured-banner.jpg"
+          alt="الموسوعة الشاملة للمدن الليبية"
+          class="featured-banner-img"
+        />
+        <div class="banner-overlay-content">
+          <p class="quran-verse" dir="rtl">﴿ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا ﴾</p>
+          <h1 class="main-title">الموسوعة الشاملة للمدن الليبية</h1>
+          <p class="main-title-en" lang="en" dir="ltr">The Comprehensive Encyclopedia of Libyan Cities</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- بطاقات المدن الـ 22 -->
+      <section id="cities-section" class="content-section" aria-labelledby="cities-heading">
+        <div class="section-header">
+          <h2 id="cities-heading">فهرس المدن الليبية (22 مدينة)</h2>
+          <p id="cities-subtitle">اضغط على بطاقة أي مدينة لعرض المعلومة العامة والمقالة، التاريخ الجهادي بأقسامه الثلاثة، الصحابة والمجاهدين، الموروث الشعبي، الأكلات الشعبية، وموقع جوجل إيرث ودرجة الحرارة.</p>
+        </div>
+        <div id="cities-grid" class="cards-grid"></div>
+      </section>
+
+      <hr class="section-divider" />
+
+      <!-- بطاقة تفاعلية أسفل الصفحة الرئيسية مكتوب عليها: حول الموسوعة -->
+      <section class="about-section" aria-label="حول الموسوعة">
+        <button id="about-encyclopedia-card" class="about-interactive-card" type="button">
+          <span class="about-card-title" id="about-card-title">حول الموسوعة</span>
+          <span class="about-card-hint" id="about-card-hint">اضغط لعرض بطاقة التعريف والتوثيق</span>
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <!-- علامتا فيسبوك وواتساب بحجم أصغر قليلاً في أسفل يسار الصفحة الرئيسية -->
+  <div class="bottom-left-social" aria-label="روابط التواصل">
+    <a
+      href="https://www.facebook.com/share/1A4JHAgRW4/?mibextid=wwXIfr"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="social-mini-btn facebook-mini"
+      aria-label="فيسبوك"
+      title="فيسبوك"
+    >
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+        <path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V11H8v3h2v7h3v-7h2.2l.8-3H13V9.5c0-.28.22-.5.5-.5z"/>
+      </svg>
+    </a>
+    <a
+      href="https://wa.me/00218923997237"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="social-mini-btn whatsapp-mini"
+      aria-label="واتساب"
+      title="واتساب: 00218923997237"
+    >
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+        <path d="M12 2a10 10 0 0 0-8.66 15L2 22l5.16-1.35A10 10 0 1 0 12 2zm4.85 14.18c-.2.57-1.16 1.09-1.62 1.16-.42.06-.95.09-1.53-.1-.35-.11-.8-.26-1.38-.51-2.43-1.05-4.01-3.51-4.13-3.67-.12-.16-.99-1.32-.99-2.51 0-1.19.62-1.78.84-2.02.22-.24.48-.3.64-.3h.46c.15 0 .35-.06.55.42.2.49.69 1.69.75 1.81.06.12.1.27.02.43-.08.16-.12.26-.24.4-.12.14-.25.31-.36.42-.12.12-.24.25-.1.49.14.24.61 1.01 1.31 1.63.9.8 1.66 1.05 1.9 1.17.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.58-.14 1.15z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- نافذة التفاصيل المنبثقة (Modal) -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card">
+      <button id="close-modal-btn" class="modal-close-btn" type="button" aria-label="إغلاق">&times;</button>
+      <div id="modal-image-wrap" class="modal-image-wrap"></div>
+      <div class="modal-body" id="modal-dynamic-content"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
