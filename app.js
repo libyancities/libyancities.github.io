@@ -874,7 +874,7 @@ function openAboutModal() {
     <div class="modal-block">
       <h4 class="modal-block-title">حول الموسوعة | About the Encyclopedia</h4>
       <p class="text-ar">
-        <strong>الموسوعة الشاملة للمدن الليبية</strong> هي مشروع توثيقي معرفي يهدف إلى إبراز التاريخ العريق والجغرافيا والموروث الشعبي والجهادي لـ 22 مدينة ليبية، والتعريف بالصحابة الكرام والمجاهدين والأكلات الشعبية الأصيلة باللغتين العربية والإنجليزية.
+        <strong>الموسوعة الشاملة للمدن الليبية</strong> هي مشروع توثيقي معرفي يهدف إلى إبراز التاريخ العريق والجغرافيا والموروث الشعبي والجهادي لـ 22 مدينة ليبية، والتعريف بالصحابة الكرام رضوان الله عليهم والمجاهدين والأكلات الشعبية الأصيلة باللغتين العربية والإنجليزية.
       </p>
       <p class="text-en">
         <strong>The Comprehensive Encyclopedia of Libyan Cities</strong> is a documentary knowledge project highlighting the history, geography, jihad heritage, Companions, mujahideen, and traditional cuisine of 22 Libyan cities in Arabic and English.
